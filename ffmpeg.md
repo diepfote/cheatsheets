@@ -1,5 +1,26 @@
 # FFmpeg
 
+
+## Subtitles
+
+kudos to maple
+
+### soft subtitle track
+
+mp4 files cannot use SRT files directly
+
+```text
+ffmpeg -i video.mp4 -i subs.srt -map 0 -map 1 -c copy -c:s mov_text -metadata:s:s:0 language=eng out.mp4
+```
+
+### include srt file
+
+e.g. mkv
+
+```text
+ffmpeg -i video.mkv -i subs.srt -map 0 -map 1 -c copy -metadata:s:s:0 language=eng out.mkv
+```
+
 ## Video cropping
 
 snatched from <https://stackoverflow.com/a/52675535>
