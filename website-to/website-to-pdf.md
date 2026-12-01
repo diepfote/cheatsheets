@@ -9,7 +9,7 @@
 
 ## Paperoni & Calibre
 
-* [fetch articles (writes links file)](../getpocket.md)
+* fetch articles (writes links file)
 * [to epub](../website-to-epub)
 * use calibre to convert an `epub` into a `pdf`
 

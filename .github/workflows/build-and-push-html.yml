@@ -5,7 +5,7 @@ on:
       - master
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout
         uses: actions/checkout@v2
@@ -15,29 +15,28 @@ jobs:
           mkdir /tmp/docs
           find -name '*.txt' -exec sh -c 'mkdir -p /tmp/docs/"$(dirname "$0")" && cp "$0" /tmp/docs/"$0"' {} \;
           find -name '*.md' -exec sh -c 'mkdir -p /tmp/docs/"$(dirname "$0")" && cp "$0" /tmp/docs/"$0"' {} \;
-          mv mkdocs.yml /tmp/
+          mv zensical.toml /tmp/
 
       - name: Cleanup
         run: |
           rm -rf *
 
           mv /tmp/docs .
-          mv /tmp/mkdocs.yml .
+          mv /tmp/zensical.toml .
 
-      - name: Install mkdocs
+      - name: Install zensical
         run: |
           sudo apt-get update
-          sudo apt-get install -y mkdocs
+          sudo apt install -y pipx && pipx ensurepath
+          pipx install zensical
 
       - name: Generate html
         run: |
-          mkdocs build
+          pipx run zensical build
 
       - name: Publish site
         run: |
           cd site
-
-          grep -r -l -F 'edit/master/docs' | xargs sed -i -r 's#(edit/master/)docs/(.*)#\1\2#'  || true
 
           git init
           git config user.name "GitHub Actions Bot"

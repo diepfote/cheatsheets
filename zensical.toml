@@ -1,0 +1,15 @@
+[project]
+site_name = "Florian Sorko's Cheatsheets"
+site_description = "Cheatsheets"
+site_author = "Florian Sorko"
+site_dir = "site"
+docs_dir = "docs"
+
+[project.theme]
+variant = "modern"
+language = "en"
+features = [
+  "search.highlight",
+  "search.suggest",
+  "search.share",
+]
