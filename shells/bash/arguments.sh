@@ -16,8 +16,11 @@ echo "$last_arg"
 
 
 repos=()
-echo "number of elemnts ${#repos}"
+echo "number of elements ${#repos}"
 repos+=(asdf)
-echo "number of elemnts ${#repos[@]}"
+echo "number of elements ${#repos[@]}"
+
+set -- 123 dfasf
+echo "number of arguments $#"
 ```
 
