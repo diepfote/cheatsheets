@@ -11,7 +11,7 @@ openssl genrsa -out ingress.key 4096
 Snatched from <https://stackoverflow.com/a/75735052>
 
 ```text
-$ echo -n SHA256: ; openssl rsa -in /tmp/ingress.key -pubout -outform DER 2>/dev/null | openssl sha256 -binary | openssl base64
+$ echo -n SHA256: ; openssl rsa -in /tmp/ingress.key -pubout -outform DER | openssl sha256 -binary | openssl base64
 SHA256:tOLGohzjdDokOFbFqMk9j6uu7ljPSGy5ETYRLd98yV0=
 ```
 
